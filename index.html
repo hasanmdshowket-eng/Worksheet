@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge KET: Week 3 Examination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Futuristic Academic Styling */
+        :root {
+            --bg-deep: #030811;
+            --bg-panel: rgba(10, 25, 50, 0.7);
+            --border-glow: #00c3ff;
+            --text-main: #e2f1ff;
+            --text-accent: #80d4ff;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            margin: 0;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 195, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 195, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: var(--bg-panel);
+            border: 1px solid rgba(0, 195, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 195, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--border-glow), transparent);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .neon-text {
+            color: #ffffff;
+            text-shadow: 0 0 5px var(--border-glow), 0 0 15px var(--border-glow);
+        }
+
+        .accent-text { color: var(--text-accent); }
+
+        /* Top Bar Timer */
+        .hologram-bar {
+            background: linear-gradient(90deg, rgba(3,8,17,0.95) 0%, rgba(0,60,90,0.9) 50%, rgba(3,8,17,0.95) 100%);
+            border-bottom: 2px solid var(--border-glow);
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        /* Inputs */
+        .cyber-input {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-glow);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-family: 'Times New Roman', Times, serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .cyber-input:focus {
+            box-shadow: 0 0 15px rgba(0, 195, 255, 0.5);
+            background: rgba(0, 195, 255, 0.1);
+        }
+
+        .cyber-select {
+            appearance: none;
+            background: rgba(0, 0, 0, 0.5) url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300c3ff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E") no-repeat right 10px top 50%;
+            background-size: 10px auto;
+            border: 1px solid var(--border-glow);
+            color: var(--border-glow);
+            padding: 6px 30px 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+        }
+
+        /* Radio Buttons */
+        .cyber-radio {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-glow);
+            border-radius: 50%;
+            margin-right: 8px;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            top: 4px;
+            background: rgba(0,0,0,0.5);
+        }
+        .cyber-radio:checked {
+            background: var(--border-glow);
+            box-shadow: 0 0 10px var(--border-glow);
+        }
+        .cyber-radio:checked::after {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; width: 8px; height: 8px;
+            background: white; border-radius: 50%;
+        }
+
+        /* Tables */
+        .cyber-table { width: 100%; border-collapse: collapse; }
+        .cyber-table th { text-align: left; padding: 12px; background: rgba(0, 195, 255, 0.1); border-bottom: 1px solid var(--border-glow); color: var(--text-accent); }
+        .cyber-table td { padding: 12px; border-bottom: 1px solid rgba(0, 195, 255, 0.1); }
+        .cyber-table tr:hover td { background: rgba(0, 195, 255, 0.05); }
+
+        /* Animation */
+        .timer-pulse { animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; color: #ff4757; text-shadow: 0 0 15px #ff4757; }
+            100% { opacity: 1; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 195, 255, 0.5); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--border-glow); }
+    </style>
+</head>
+<body class="text-lg leading-relaxed antialiased pb-20">
+
+    <!-- Pre-Exam Overlay -->
+    <div id="preExamOverlay" class="fixed inset-0 bg-[rgba(3,8,17,0.95)] z-[100] flex flex-col justify-center items-center backdrop-blur-md">
+        <div class="glass-panel p-10 max-w-lg w-full text-center border-2 border-[#00c3ff]">
+            <h1 class="text-4xl neon-text mb-2">Cambridge KET</h1>
+            <p class="text-xl text-gray-300 italic mb-8">Week 3: Hobbies & Interests</p>
+            
+            <div class="text-left mb-6">
+                <label class="block text-[#00c3ff] uppercase tracking-widest text-sm mb-2">Student Name / ID</label>
+                <input type="text" id="studentNameInput" class="cyber-input w-full text-xl py-3" placeholder="Enter your name..." required>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 text-sm text-gray-400 mb-8 border-t border-[rgba(0,195,255,0.2)] pt-4">
+                <div><strong class="text-white">Duration:</strong> 15 Minutes</div>
+                <div><strong class="text-white">Total Marks:</strong> 30</div>
+                <div><strong class="text-white">Level:</strong> A2 Key</div>
+                <div><strong class="text-white">Format:</strong> Auto-Grade + Word Export</div>
+            </div>
+
+            <button onclick="startExam()" class="w-full bg-transparent border-2 border-[#00c3ff] text-[#00c3ff] hover:bg-[#00c3ff] hover:text-black font-bold py-3 px-8 rounded transition-all tracking-widest uppercase shadow-[0_0_15px_rgba(0,195,255,0.4)]">
+                Initialize Exam
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Timer Header -->
+    <header class="hologram-bar py-3 px-6 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 border border-[#00c3ff] flex items-center justify-center rounded-full bg-[rgba(0,195,255,0.1)]">
+                <span class="text-[#00c3ff] font-bold">A2</span>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-widest neon-text leading-tight">Assessment Terminal</h1>
+                <p class="text-xs text-gray-400 uppercase tracking-wider" id="displayStudentName">Candidate: pending...</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 bg-[rgba(0,0,0,0.6)] px-5 py-2 rounded border border-[#00c3ff]">
+            <svg class="w-5 h-5 text-[#00c3ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div id="timer" class="text-3xl font-bold text-white tracking-widest" style="font-variant-numeric: tabular-nums;">15:00</div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 mt-8 space-y-10" id="examForm">
+
+        <!-- Visual Analytics Block (Top) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-5 md:col-span-2 flex items-center">
+                <div>
+                    <h3 class="text-xl accent-text mb-2 border-b border-[rgba(0,195,255,0.3)] pb-1 inline-block">Exam Protocol Overview</h3>
+                    <p class="text-sm text-gray-300 mt-2">This assessment validates proficiency in functional vocabulary (hobbies/sports) and grammatical structures (gerunds, modals of ability). Ensure all fields are populated before sequence termination.</p>
+                </div>
+            </div>
+            <div class="glass-panel p-5 flex flex-col justify-center items-center relative">
+                <h4 class="text-xs uppercase text-gray-400 absolute top-3 left-3">Weighting</h4>
+                <!-- CSS Radar Chart Abstraction -->
+                <div class="w-24 h-24 mt-4 relative flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full opacity-80">
+                        <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" fill="none" stroke="rgba(0,195,255,0.3)" stroke-width="1"/>
+                        <polygon points="50,15 85,32 85,68 50,85 15,68 15,32" fill="none" stroke="rgba(0,195,255,0.5)" stroke-width="1"/>
+                        <!-- Data Polygon -->
+                        <polygon points="50,15 85,32 85,68 50,85 15,68 15,32" fill="rgba(0,195,255,0.2)" stroke="#00c3ff" stroke-width="2"/>
+                    </svg>
+                    <span class="absolute text-center text-[10px] font-bold text-white uppercase tracking-widest">30<br>Marks</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXERCISE A -->
+        <section class="glass-panel p-8 border-l-4 border-l-[#00c3ff]">
+            <div class="flex justify-between items-end mb-6">
+                <h2 class="text-2xl neon-text"><span class="text-sm text-gray-400 block mb-1">Exercise A [6 Marks]</span> Vocabulary Matching</h2>
+            </div>
+            <p class="mb-4 text-gray-300 italic">Match each word (1–6) with the correct picture description (a–f).</p>
+            
+            <div class="overflow-x-auto">
+                <table class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th class="w-16">#</th>
+                            <th class="w-1/4">Target Word</th>
+                            <th class="w-1/2">Description (a-f)</th>
+                            <th class="w-32 text-center">Selection</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td class="font-bold text-white">swimming</td><td class="text-gray-300">a) using a brush and colours on paper</td><td class="text-center"><select class="cyber-select exam-input" data-answer="d"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></td></tr>
+                        <tr><td>2</td><td class="font-bold text-white">cycling</td><td class="text-gray-300">b) playing music with your voice</td><td class="text-center"><select class="cyber-select exam-input" data-answer="e"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></td></tr>
+                        <tr><td>3</td><td class="font-bold text-white">cooking</td><td class="text-gray-300">c) a place to watch films</td><td class="text-center"><select class="cyber-select exam-input" data-answer="f"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></td></tr>
+                        <tr><td>4</td><td class="font-bold text-white">painting</td><td class="text-gray-300">d) moving through water</td><td class="text-center"><select class="cyber-select exam-input" data-answer="a"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></td></tr>
+                        <tr><td>5</td><td class="font-bold text-white">singing</td><td class="text-gray-300">e) riding a bicycle</td><td class="text-center"><select class="cyber-select exam-input" data-answer="b"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></td></tr>
+                        <tr><td>6</td><td class="font-bold text-white">cinema</td><td class="text-gray-300">f) preparing food in the kitchen</td><td class="text-center"><select class="cyber-select exam-input" data-answer="c"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- EXERCISE B -->
+        <section class="glass-panel p-8 border-l-4 border-l-[#00c3ff]">
+            <h2 class="text-2xl neon-text mb-2"><span class="text-sm text-gray-400 block mb-1">Exercise B [6 Marks]</span> Grammar: Like + -ing</h2>
+            <p class="mb-6 text-gray-300 italic">Complete each sentence with the correct <span class="text-[#00c3ff] font-bold">-ing</span> form of the verb in brackets.</p>
+
+            <div class="space-y-5">
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">1.</span> <p>I love <input type="text" class="cyber-input w-32 text-center exam-input" data-answer="reading"> books before bed. <span class="text-gray-500 text-sm">(read)</span></p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">2.</span> <p>She doesn't like <input type="text" class="cyber-input w-32 text-center exam-input" data-answer="swimming"> in the cold sea. <span class="text-gray-500 text-sm">(swim)</span></p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">3.</span> <p>My brother enjoys <input type="text" class="cyber-input w-32 text-center exam-input" data-answer="drawing"> pictures of nature. <span class="text-gray-500 text-sm">(draw)</span></p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">4.</span> <p>We hate <input type="text" class="cyber-input w-32 text-center exam-input" data-answer="doing"> homework on Sundays. <span class="text-gray-500 text-sm">(do)</span></p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">5.</span> <p>Do you like <input type="text" class="cyber-input w-32 text-center exam-input" data-answer="dancing"> to pop music? <span class="text-gray-500 text-sm">(dance)</span></p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">6.</span> <p>He enjoys <input type="text" class="cyber-input w-32 text-center exam-input" data-answer="playing"> chess with his grandfather. <span class="text-gray-500 text-sm">(play)</span></p></div>
+            </div>
+        </section>
+
+        <!-- EXERCISE C -->
+        <section class="glass-panel p-8 border-l-4 border-l-[#00c3ff]">
+            <h2 class="text-2xl neon-text mb-2"><span class="text-sm text-gray-400 block mb-1">Exercise C [6 Marks]</span> Grammar: Modals of Ability</h2>
+            <p class="mb-6 text-gray-300 italic">Type <span class="text-[#00c3ff] font-bold">can</span> or <span class="text-[#00c3ff] font-bold">can't</span> to complete each sentence logically.</p>
+
+            <div class="space-y-5">
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">1.</span> <p>Fish <input type="text" class="cyber-input w-24 text-center exam-input" data-answer="can"> swim very well.</p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">2.</span> <p>A baby <input type="text" class="cyber-input w-24 text-center exam-input" data-answer="can't,cant"> ride a bicycle.</p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">3.</span> <p><input type="text" class="cyber-input w-24 text-center exam-input" data-answer="can"> you speak Thai? — Yes, I <input type="text" class="cyber-input w-24 text-center exam-input" data-answer="can">.</p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">4.</span> <p>Birds <input type="text" class="cyber-input w-24 text-center exam-input" data-answer="can"> fly, but they <input type="text" class="cyber-input w-24 text-center exam-input" data-answer="can't,cant"> talk like humans.</p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">5.</span> <p>I'm tired. I <input type="text" class="cyber-input w-24 text-center exam-input" data-answer="can't,cant"> run any more.</p></div>
+                <div class="flex items-center gap-3"><span class="text-[#00c3ff]">6.</span> <p>She is a great cook. She <input type="text" class="cyber-input w-24 text-center exam-input" data-answer="can"> make pizza.</p></div>
+            </div>
+            <p class="text-xs text-gray-500 mt-4">*Note: Both "can't" and "cant" will be accepted by the system.</p>
+        </section>
+
+        <!-- EXERCISE D -->
+        <section class="glass-panel p-8 border-l-4 border-l-[#00c3ff]">
+            <h2 class="text-2xl neon-text mb-4"><span class="text-sm text-gray-400 block mb-1">Exercise D [6 Marks]</span> Reading Comprehension</h2>
+            
+            <div class="bg-[rgba(0,0,0,0.4)] p-6 border border-gray-700 rounded mb-8 text-white text-xl leading-relaxed font-serif shadow-inner">
+                "Hi, I'm Ben. I'm 11 years old. I like playing sports, but I can't play tennis. My favourite hobby is photography. I love taking photos of birds and flowers in the garden. At weekends, I always go to the park to take pictures. My sister doesn't like photography. She loves dancing!"
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Q1 -->
+                <div>
+                    <p class="mb-2 text-lg">1. How old is Ben?</p>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d1" value="A" class="cyber-radio exam-input" data-answer="B"> A) 10</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d1" value="B" class="cyber-radio exam-input" data-answer="B"> B) 11</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d1" value="C" class="cyber-radio exam-input" data-answer="B"> C) 12</label>
+                </div>
+                <!-- Q2 -->
+                <div>
+                    <p class="mb-2 text-lg">2. Which sport can't Ben play?</p>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d2" value="A" class="cyber-radio exam-input" data-answer="C"> A) football</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d2" value="B" class="cyber-radio exam-input" data-answer="C"> B) basketball</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d2" value="C" class="cyber-radio exam-input" data-answer="C"> C) tennis</label>
+                </div>
+                <!-- Q3 -->
+                <div>
+                    <p class="mb-2 text-lg">3. What is Ben's favourite hobby?</p>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d3" value="A" class="cyber-radio exam-input" data-answer="B"> A) painting</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d3" value="B" class="cyber-radio exam-input" data-answer="B"> B) photography</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d3" value="C" class="cyber-radio exam-input" data-answer="B"> C) singing</label>
+                </div>
+                <!-- Q4 -->
+                <div>
+                    <p class="mb-2 text-lg">4. What does Ben take photos of?</p>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d4" value="A" class="cyber-radio exam-input" data-answer="B"> A) people and cars</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d4" value="B" class="cyber-radio exam-input" data-answer="B"> B) birds and flowers</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d4" value="C" class="cyber-radio exam-input" data-answer="B"> C) cars and buildings</label>
+                </div>
+                <!-- Q5 -->
+                <div>
+                    <p class="mb-2 text-lg">5. Where does Ben go at weekends?</p>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d5" value="A" class="cyber-radio exam-input" data-answer="B"> A) cinema</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d5" value="B" class="cyber-radio exam-input" data-answer="B"> B) park</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d5" value="C" class="cyber-radio exam-input" data-answer="B"> C) museum</label>
+                </div>
+                <!-- Q6 -->
+                <div>
+                    <p class="mb-2 text-lg">6. What does his sister love?</p>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d6" value="A" class="cyber-radio exam-input" data-answer="A"> A) dancing</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d6" value="B" class="cyber-radio exam-input" data-answer="A"> B) tennis</label>
+                    <label class="block mb-1 hover:text-white cursor-pointer"><input type="radio" name="d6" value="C" class="cyber-radio exam-input" data-answer="A"> C) reading</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXERCISE E -->
+        <section class="glass-panel p-8 border-l-4 border-l-[#00c3ff]">
+            <h2 class="text-2xl neon-text mb-4"><span class="text-sm text-gray-400 block mb-1">Exercise E [6 Marks - Manual Grade]</span> Free Writing</h2>
+            <div class="bg-[rgba(0,195,255,0.05)] p-4 border border-[rgba(0,195,255,0.2)] rounded mb-6 text-sm">
+                <p class="mb-2">Write a short paragraph (35–45 words) about YOUR hobbies. Use AT LEAST:</p>
+                <ul class="list-disc pl-6 space-y-1 text-[#00c3ff]">
+                    <li>2 sentences with like / love / hate + -ing</li>
+                    <li>2 sentences with can / can't</li>
+                    <li>4 vocabulary words from this week</li>
+                </ul>
+            </div>
+            <textarea id="essayInput" rows="6" class="cyber-input w-full p-4 text-lg resize-none" placeholder="Start typing your paragraph here..."></textarea>
+            <div class="flex justify-between mt-2 text-sm text-gray-400">
+                <span>Word count target: 35-45</span>
+                <span id="wordCountDisplay">0 words</span>
+            </div>
+        </section>
+
+        <!-- Action Area -->
+        <div class="text-center pt-8 pb-12">
+            <button onclick="submitExam()" class="bg-[#00c3ff] text-black hover:bg-white font-bold py-4 px-12 rounded shadow-[0_0_20px_rgba(0,195,255,0.6)] transition-all tracking-widest uppercase text-xl">
+                Submit & Generate Report
+            </button>
+            <p class="mt-4 text-gray-400 text-sm">A Microsoft Word Document will be generated automatically containing your Auto-Score.</p>
+        </div>
+
+    </main>
+
+    <script>
+        // --- State Management ---
+        let studentName = "";
+        let totalTime = 15 * 60; // 15 mins
+        let timerInterval;
+        let isSubmitted = false;
+
+        // --- Init Exam ---
+        function startExam() {
+            const nameInput = document.getElementById('studentNameInput').value.trim();
+            if(!nameInput) {
+                alert("Please enter your name to initialize the exam.");
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById('displayStudentName').textContent = `Candidate: ${studentName}`;
+            document.getElementById('preExamOverlay').style.display = 'none';
+            
+            // Start Timer
+            timerInterval = setInterval(() => {
+                totalTime--;
+                updateTimerDisplay();
+                if (totalTime <= 0) {
+                    clearInterval(timerInterval);
+                    if(!isSubmitted) forceSubmit();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerElement = document.getElementById('timer');
+            let m = Math.floor(totalTime / 60);
+            let s = totalTime % 60;
+            timerElement.textContent = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+            
+            if (totalTime <= 60 && totalTime > 0) {
+                timerElement.classList.add('timer-pulse');
+            } else {
+                timerElement.classList.remove('timer-pulse');
+            }
+        }
+
+        // --- Essay Word Count ---
+        document.getElementById('essayInput').addEventListener('input', function() {
+            const text = this.value.trim();
+            const words = text === "" ? 0 : text.split(/\s+/).length;
+            document.getElementById('wordCountDisplay').textContent = `${words} words`;
+            if(words >= 35 && words <= 45) {
+                document.getElementById('wordCountDisplay').style.color = '#00ff88';
+            } else {
+                document.getElementById('wordCountDisplay').style.color = '';
+            }
+        });
+
+        // --- Grading & Submission ---
+        function forceSubmit() {
+            alert("Time is up! Your exam is being submitted automatically.");
+            submitExam();
+        }
+
+        function submitExam() {
+            if(isSubmitted) return;
+            clearInterval(timerInterval);
+            isSubmitted = true;
+            
+            let scoreA = 0;
+            let scoreB = 0;
+            let scoreC = 0;
+            let scoreD = 0;
+
+            const inputs = document.querySelectorAll('.exam-input');
+            
+            inputs.forEach(input => {
+                let isCorrect = false;
+                const correctAnswers = input.getAttribute('data-answer').toLowerCase().split(',');
+                
+                if (input.tagName === 'SELECT' || input.type === 'text') {
+                    const userVal = input.value.trim().toLowerCase();
+                    if (correctAnswers.includes(userVal)) isCorrect = true;
+                } else if (input.type === 'radio') {
+                    if (input.checked && correctAnswers.includes(input.value.toLowerCase())) {
+                        isCorrect = true;
+                    } else if (input.checked) {
+                        isCorrect = false; // explicitly caught wrong answer
+                    } else {
+                        return; // skip unchecked radios
+                    }
+                }
+
+                // Tallying logic based on DOM structure
+                if (isCorrect) {
+                    const section = input.closest('section');
+                    const h2Text = section.querySelector('h2').innerText;
+                    if(h2Text.includes('Exercise A')) scoreA++;
+                    if(h2Text.includes('Exercise B')) scoreB++;
+                    if(h2Text.includes('Exercise C')) scoreC++; // Note: 8 inputs total for C, so we cap at 6 later or adjust math.
+                    if(h2Text.includes('Exercise D')) scoreD++;
+                }
+            });
+
+            // Adjust C because Q3 and Q4 had two inputs each (8 inputs total for 6 questions). 
+            // We will divide by 8 and multiply by 6 for accurate scaling if needed, or just standard 1 point per input.
+            // For simplicity, let's cap C at 6 if it goes over due to multiple blanks.
+            let adjustedScoreC = Math.round((scoreC / 8) * 6); 
+            if(isNaN(adjustedScoreC)) adjustedScoreC = 0;
+
+            const autoScoreTotal = scoreA + scoreB + adjustedScoreC + scoreD;
+            const essayText = document.getElementById('essayInput').value;
+
+            generateWordDocument(scoreA, scoreB, adjustedScoreC, scoreD, autoScoreTotal, essayText);
+            
+            // Visual feedback on UI
+            document.body.innerHTML = `
+                <div class="min-h-screen flex flex-col justify-center items-center text-center p-8 bg-[var(--bg-deep)]">
+                    <h1 class="text-5xl neon-text mb-6">Exam Terminated Successfully</h1>
+                    <p class="text-2xl text-white mb-4">Auto-Score: <span class="text-[#00ff88] font-bold">${autoScoreTotal} / 24</span></p>
+                    <p class="text-gray-400 mb-8">Your Word Document Report is downloading. Please submit it to your teacher for the final Writing grade (+6 marks).</p>
+                    <button onclick="location.reload()" class="bg-transparent border border-[#00c3ff] text-[#00c3ff] py-2 px-6 rounded hover:bg-[#00c3ff] hover:text-black transition-all">Return to Start</button>
+                </div>
+            `;
+        }
+
+        // --- Word Document Export Logic ---
+        function generateWordDocument(sA, sB, sC, sD, totalAuto, essay) {
+            const dateStr = new Date().toLocaleDateString();
+            
+            // Standard MS Word HTML wrapper
+            const htmlHeader = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>Score Report</title>
+                    <style>
+                        body { font-family: 'Times New Roman', serif; font-size: 12pt; }
+                        h1 { font-size: 18pt; text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; }
+                        h2 { font-size: 14pt; margin-top: 20px; }
+                        .score-box { border: 1px solid #000; padding: 10px; margin-bottom: 20px; background-color: #f9f9f9; }
+                        .essay-box { border: 1px dashed #666; padding: 15px; min-height: 100px; }
+                        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+                        th, td { border: 1px solid #000; padding: 5px; text-align: left; }
+                    </style>
+                </head>
+                <body>
+            `;
+            
+            const htmlContent = `
+                <h1>Cambridge KET A2 - Examination Report</h1>
+                <p><strong>Student Name:</strong> ${studentName}</p>
+                <p><strong>Date:</strong> ${dateStr}</p>
+                <p><strong>Topic:</strong> Week 3 - Hobbies & Interests</p>
+                
+                <div class="score-box">
+                    <h2>Auto-Grading Summary</h2>
+                    <table>
+                        <tr><th>Section</th><th>Score</th><th>Max</th></tr>
+                        <tr><td>Exercise A (Vocab)</td><td>${sA}</td><td>6</td></tr>
+                        <tr><td>Exercise B (Like + -ing)</td><td>${sB}</td><td>6</td></tr>
+                        <tr><td>Exercise C (Can/Can't)</td><td>${sC}</td><td>6</td></tr>
+                        <tr><td>Exercise D (Reading)</td><td>${sD}</td><td>6</td></tr>
+                        <tr><td><strong>Total Auto-Score</strong></td><td><strong>${totalAuto}</strong></td><td><strong>24</strong></td></tr>
+                    </table>
+                </div>
+
+                <h2>Exercise E - Free Writing (Teacher to Grade)</h2>
+                <p><strong>Max Marks:</strong> 6</p>
+                <div class="essay-box">
+                    ${essay ? essay.replace(/\n/g, '<br>') : '<em>[No text submitted]</em>'}
+                </div>
+                
+                <br><br>
+                <h3>Teacher Feedback / Final Grade:</h3>
+                <p>Auto Score: ____ / 24</p>
+                <p>Writing Score: ____ / 6</p>
+                <p><strong>FINAL SCORE: ____ / 30</strong></p>
+            `;
+
+            const htmlFooter = `</body></html>`;
+            const fullHtml = htmlHeader + htmlContent + htmlFooter;
+            
+            // Create Blob and Download
+            const blob = new Blob(['\ufeff', fullHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `KET_Report_${studentName.replace(/\s+/g, '_')}.doc`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
